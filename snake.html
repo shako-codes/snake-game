@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#151515">
+    <meta name="description" content="A polished Snake game by Shako.">
+    <title>Snake — shako.ge</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Poppins:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/snake.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Back to shako.ge"><span>S</span>hakh</a>
+        <div class="topbar-actions">
+          <button class="icon-button volume-button" id="volume-button" aria-label="Mute sound effects" aria-pressed="false"><span aria-hidden="true"></span></button>
+          <button class="icon-button" id="settings-button" aria-label="Open game settings" aria-haspopup="dialog">⚙</button>
+          <a class="home-link" href="index.html">Portfolio <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <section class="game-layout" aria-label="Snake game">
+        <div class="game-heading">
+          <p class="eyebrow">shako.ge arcade</p>
+          <h1>Snake<span>.</span></h1>
+          <p id="mode-label" class="mode-label">Classic mode</p>
+        </div>
+
+        <div class="hud" aria-live="polite">
+          <div><span>Score</span><strong id="score">0</strong></div>
+          <div><span>Best</span><strong id="best-score">0</strong></div>
+          <button id="pause-button" class="pause-button" aria-label="Pause game" disabled>Pause</button>
+        </div>
+
+        <div class="board-wrap" id="board-wrap">
+          <canvas id="game-board" width="600" height="600" aria-label="Snake game board" role="img"></canvas>
+          <div class="game-screen" id="game-screen" aria-live="assertive">
+            <div class="screen-card" id="screen-card">
+              <p class="eyebrow" id="screen-eyebrow">Welcome</p>
+              <h2 id="screen-title">Ready to slither?</h2>
+              <p id="screen-text">Eat the fruit, avoid the edges, and chase your best score.</p>
+              <button class="primary-button" id="start-button">Play</button>
+              <p class="key-hint" id="key-hint">Arrow keys / WASD · Space pauses</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-controls" aria-label="Snake direction controls">
+          <button data-direction="up" aria-label="Move up">↑</button>
+          <button data-direction="left" aria-label="Move left">←</button>
+          <button data-direction="down" aria-label="Move down">↓</button>
+          <button data-direction="right" aria-label="Move right">→</button>
+        </div>
+
+        <p class="help-text">Use arrows or WASD to move. <kbd>Enter</kbd> starts or restarts · <kbd>Space</kbd> pauses · <kbd>M</kbd> toggles sound.</p>
+      </section>
+    </main>
+
+    <div class="dialog-backdrop" id="settings-dialog" hidden>
+      <section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="dialog-header"><div><p class="eyebrow">Make it yours</p><h2 id="settings-title">Settings</h2></div><button class="icon-button close-dialog" aria-label="Close settings">×</button></div>
+        <div class="settings-grid">
+          <label>Game mode<select id="setting-mode"><option value="classic">Classic</option><option value="endless">Endless</option><option value="borderless">Borderless</option><option value="challenge">Challenge</option></select></label>
+          <label>Starting speed<select id="setting-speed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option><option value="ultra">Ultra</option></select></label>
+          <label>Grid size<select id="setting-grid"><option value="6">Mini · 6 × 6</option><option value="10">Small · 10 × 10</option><option value="16">16 × 16</option><option value="20">20 × 20</option><option value="24">24 × 24</option></select></label>
+          <label>Snake skin<select id="setting-skin"><option value="neon">Neon</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option></select></label>
+          <label>Food style<select id="setting-food"><option value="apple">Apple</option><option value="star">Star</option><option value="berry">Berry</option></select></label>
+          <label>Board theme<select id="setting-board"><option value="midnight">Midnight</option><option value="paper">Paper</option><option value="forest">Forest</option></select></label>
+          <label>Appearance<select id="setting-appearance"><option value="auto">System</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+          <label class="toggle-row">Sound effects<input id="setting-sound" type="checkbox"><span aria-hidden="true"></span></label>
+        </div>
+        <p class="settings-note">Changes take effect on the next game. Your preferences and best score are saved on this device.</p>
+        <div class="dialog-actions"><button class="secondary-button close-dialog">Cancel</button><button class="primary-button" id="save-settings">Save settings</button></div>
+      </section>
+    </div>
+    <script src="js/snake.js"></script>
+  </body>
+</html>
